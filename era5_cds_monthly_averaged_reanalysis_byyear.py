@@ -5,12 +5,12 @@ import cdsapi
 
 c = cdsapi.Client()
 
-var='2t'
-oldname='var167'
-long_name='2m_temperature'
-startyr=2023
-endyr=2024
-archive=f'/net/atmos/data/era5_cds/original/{var}/mon/'
+var='e'
+oldname='var182'
+long_name='evaporation'
+startyr=1950
+endyr=2026
+archive=f'/net/stratus/c2sm-data/rlorenz/era5_cds/original/{var}/mon/'
 
 if (os.access(archive, os.F_OK) == False):
     os.makedirs(archive)
