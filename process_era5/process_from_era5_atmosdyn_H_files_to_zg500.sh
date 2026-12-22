@@ -5,7 +5,7 @@
 # Modified: Thu Mar  6 11:19:49 2025
 # Purpose : process data from files stored in /net/thermo/atmosdyn/era5/cdf
 # 	(data downloaded by Michael Sprenger), e.g. temperature
-# 	at plev (T)  
+# 	at plev (T)
 
 ###-------------------------------------------------------
 printf -v date '%(%Y-%m-%d_%H%M%S)T' -1
@@ -30,8 +30,8 @@ agg_method="mean"
 path_in="/net/thermo/atmosdyn/era5/cdf"
 
 ## years which need to be processed
-syear=1981
-eyear=1981
+syear=2023
+eyear=2025
 
 archive=/net/atmos/data/${data_out}
 version=v1
@@ -49,15 +49,15 @@ mkdir -p ${workdir}
 for YEAR in $(seq ${syear} ${eyear})
 do
     echo $YEAR
-    mkdir -p ${outdir}/${VARI}/day/native/${YEAR}
-    mkdir -p ${outdir}/${VARI}/mon/native/${YEAR}
+    mkdir -p ${outdir}/${VARI}/day/0.5x0.5/${YEAR}
+    mkdir -p ${outdir}/${VARI}/mon/0.5x0.5/${YEAR}
 
     for MONTH in $(seq -w 01 12)
     do
         echo $MONTH
 
-        name_mon=${outdir}/${VARI}/mon/native/${YEAR}/${VARI}_mon_${data_in}_${YEAR}${MONTH}.nc
-        name_day=${outdir}/${VARI}/day/native/${YEAR}/${VARI}_day_${data_in}_${YEAR}${MONTH}.nc
+        name_mon=${outdir}/${VARI}/mon/0.5x0.5/${YEAR}/${VARI}_mon_${data_in}_${YEAR}${MONTH}.nc
+        name_day=${outdir}/${VARI}/day/0.5x0.5/${YEAR}/${VARI}_day_${data_in}_${YEAR}${MONTH}.nc
 
         for DAY in $(seq -w 01 31)
         do
@@ -115,7 +115,7 @@ do
             exit
         fi
     done
-   
+
 done
 
 }
