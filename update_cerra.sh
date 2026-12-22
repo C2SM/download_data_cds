@@ -18,9 +18,7 @@ syear=2024
 eyear=2025
 
 # forecast variables to be updated
-variable_list=("mx2t" "mn2t" "slhf" "sshf" "ssr" "ssrd" "str" "strd")
-#variable_list=("eva")
-
+variable_list=("mx2t" "mn2t" "slhf" "sshf" "ssr" "ssrd" "str" "strd" "sf" "eva")
 for VARI in "${variable_list[@]}"
 do
     echo "Updating variable $VARI for years $syear to $eyear."
@@ -39,7 +37,8 @@ do
 done
 
 # forecast variable on soil
-variable_list=("vsw" "liqvsm")
+variable_list=("vsw" "liqvsw")
+
 for VARI in "${variable_list[@]}"
 do
     echo "Updating variable $VARI for years $syear to $eyear."
