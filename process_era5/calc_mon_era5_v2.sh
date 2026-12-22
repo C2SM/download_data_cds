@@ -1,8 +1,8 @@
 #!/bin/bash
 # File Name: calc_day_mon.sh
-# Author: ruth.lorenz@c2sm.ethz.ch 
+# Author: ruth.lorenz@c2sm.ethz.ch
 # Created: 13/01/22
-# Modified: Wed Sep 13 14:38:03 2023
+# Modified: Tue 15 Dec 2026 04:24:42 PM CET
 # Purpose : calculate monthly means for e.g. derived variables calculated
 #           using calc_variable_from_other_variable.py or any other case where
 #           monthly calcualtion needs to be done
@@ -14,23 +14,21 @@ logfile="calc_mon_era5_v2_$date.log"
 ##-----------------------##
 ## load required modules ##
 ##-----------------------##
-#module load netcdf/4.7.4
-module load nco/5.1.8
-module load cdo/2.3.0
+module load cdo
 
 ##---------------------##
 ## user specifications ##
 ##-------------------- ##
 DATA="era5_cds"
 data="era5"
-variable="zg"
+variable="pr"
 # aggregation method, depends on variable (mean, sum, max, min)
 agg_method="mean"
 grid="native"
 
 ## years which need to be processed
-syear=1941
-eyear=2023
+syear=1940
+eyear=1978
 
 archive=/net/atmos/data/${DATA}
 version=v2
@@ -51,7 +49,6 @@ do
     for YEAR in $(seq ${syear} ${eyear})
     do
         echo $YEAR
-        mkdir -p ${outdir}/${VARI}/day/${grid}/${YEAR}
         mkdir -p ${outdir}/${VARI}/mon/${grid}/${YEAR}
 
         for MONTH in $(seq -w 01 12)
@@ -61,13 +58,13 @@ do
             name_day=${outdir}/${VARI}/day/${grid}/${YEAR}/${VARI}_day_${data}_${YEAR}${MONTH}.nc
 
             if [[ ${agg_method} = "mean" ]]; then
-                cdo monmean ${name_day} ${name_mon}
+                cdo -b f64 monmean ${name_day} ${name_mon}
             elif [[ ${agg_method} = "sum" ]]; then
-                cdo monsum ${name_day} ${name_mon}
-            elif [[ ${agg_method} = "max" ]]; then    
-                cdo monmax ${name_day} ${name_mon}
+                cdo -b f64 monsum ${name_day} ${name_mon}
+            elif [[ ${agg_method} = "max" ]]; then
+                cdo -b f64 monmax ${name_day} ${name_mon}
             elif [[ ${agg_method} = "min" ]]; then
-                cdo monmin ${name_day} ${name_mon}
+                cdo -b f64 monmin ${name_day} ${name_mon}
             fi
         done
 
