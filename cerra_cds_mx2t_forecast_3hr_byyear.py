@@ -6,8 +6,8 @@ from convert_grib_netcdf import grib_to_netcdf
 
 var='mn2t'
 long_name='minimum_2m_temperature_since_previous_post_processing'
-startyr=2021
-endyr=2024
+startyr=2025
+endyr=2025
 archive=f'/net/atmos/data/cerra/original/{var}'
 
 if (os.access(archive, os.F_OK) == False):
@@ -55,6 +55,5 @@ for year in range(startyr, endyr+1):
     client = cdsapi.Client()
     client.retrieve(dataset, request, grib_file)
 
-    #os.system(f'cdo -f nc copy {archive}/{var}_3hr_cerra_{year}.grib {archive}/{var}_3hr_cerra_{year}.nc')
+    os.system(f'cdo -f nc4 sorttaxis {archive}/{var}_3hr_cerra_{year}.grib {archive}/{var}_3hr_cerra_{year}.nc')
     #os.system(f'rm {archive}/{var}_3hr_cerra_{year}.grib')
-    grib_to_netcdf(grib_file, ncfile, variable_name=var)
