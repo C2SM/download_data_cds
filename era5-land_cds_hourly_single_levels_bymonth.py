@@ -4,12 +4,11 @@
 #                         U S E R  *  O P T I O N S
 # *******************************************************************************
 
-variables = ['2d']
+variables = ['sp']
 
-startyr=1986
-endyr=1986
-#month_list=['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
-month_list=['08',]
+startyr=1950
+endyr=2022
+month_list=['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
 path=f'/net/atmos/data/era5-land_cds/original/'
 overwrite=True
 
@@ -109,7 +108,7 @@ for year in range(startyr, endyr+1):
             client.retrieve(dataset, request, f'{grib_file}')
 
         # convert grib file to netcdf
-        os.system(f'cdo -f nc copy {grib_file} {nc_file}')
+        os.system(f'cdo -f nc4 sorttaxis {grib_file} {nc_file}')
 
         # extract individual variables and change metadata
         for v, var in enumerate(variables):
