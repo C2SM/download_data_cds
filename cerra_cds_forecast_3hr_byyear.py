@@ -97,7 +97,7 @@ def main():
             client = cdsapi.Client()
             client.retrieve(dataset, request, grib_file)
 
-        if not os.path.isfile(ncfile) or overwrite:
+        if not os.path.isfile(ncfile) or args.overwrite:
             os.system(f'cdo -f nc4 sorttaxis {grib_file} {ncfile}')
         #os.system(f'rm {grib_file}')
 

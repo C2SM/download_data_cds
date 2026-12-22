@@ -93,11 +93,11 @@ def main():
             }
             grib_file= f'{filename}.grib'
             ncfile = f'{filename}.nc'
-            if not os.path.isfile(grib_file) or overwrite:
+            if not os.path.isfile(grib_file) or args.overwrite:
                 client = cdsapi.Client()
                 client.retrieve(dataset, request, grib_file)
 
-            if not os.path.isfile(ncfile) or overwrite:
+            if not os.path.isfile(ncfile) or args.overwrite:
                 os.system(f"cdo -f nc4 sorttaxis {grib_file} {ncfile}")
                 #os.system(f'rm {grib_file}')
 

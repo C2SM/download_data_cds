@@ -50,7 +50,7 @@ def main():
     long_name = cerra_info['long_name']
     startyr=int(args.start_year)
     endyr=int(args.end_year)
-    archive=f'/net/atmos/data/cerra/original/{var}/work'
+    archive=f'/net/atmos/data/cerra/original/{var}'
 
     if (os.access(archive, os.F_OK) == False):
         os.makedirs(archive)
