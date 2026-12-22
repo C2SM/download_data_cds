@@ -1,5 +1,6 @@
 *.py~
 test_*.py
+*.pyc
 
 *.grib
 *.nc
